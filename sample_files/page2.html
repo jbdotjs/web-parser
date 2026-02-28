@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="A deep dive into napi-rs: building native Node.js add-ons in Rust."
+    />
+    <meta name="keywords" content="napi-rs, Node.js, Rust, native addon, FFI" />
+    <meta name="author" content="Bob Smith" />
+    <title>Building Node.js Add-ons with napi-rs</title>
+  </head>
+  <body>
+    <header>
+      <h1>Building Node.js Add-ons with napi-rs</h1>
+      <p>Published <time datetime="2026-01-15">January 15, 2026</time></p>
+    </header>
+
+    <section id="intro">
+      <h2>Introduction</h2>
+      <p>
+        <a href="https://napi.rs">napi-rs</a> is a framework for building
+        compiled Node.js add-ons in Rust. It wraps the N-API (Node-API) in safe
+        Rust abstractions, enabling zero-overhead interop between JavaScript and
+        native Rust code.
+      </p>
+    </section>
+
+    <section id="setup">
+      <h2>Project Setup</h2>
+      <p>
+        All you need is a <code>Cargo.toml</code> with the right dependencies
+        and a <code>build.rs</code>.
+      </p>
+      <pre><code>[dependencies]
+napi = { version = "2", features = ["napi4"] }
+napi-derive = "2"
+
+[build-dependencies]
+napi-build = "2"</code></pre>
+
+      <h3>Build Script</h3>
+      <p>
+        The build script is trivial — one line calls
+        <code>napi_build::setup()</code>.
+      </p>
+
+      <figure>
+        <img
+          src="/images/napi-diagram.svg"
+          alt="napi-rs architecture diagram"
+          width="600"
+        />
+        <figcaption>How napi-rs bridges Rust and Node.js.</figcaption>
+      </figure>
+    </section>
+
+    <section id="example">
+      <h2>Example: Exposing a Rust Struct</h2>
+      <p>
+        Annotate any Rust struct and impl block with <code>#[napi]</code> to
+        expose it to JavaScript. The macro generates all the boilerplate
+        automatically.
+      </p>
+    </section>
+
+    <section id="performance">
+      <h2>Performance Characteristics</h2>
+      <p>
+        Because napi-rs uses N-API directly — without any serialisation layer —
+        the overhead of calling a native function from JS is minimal: typically
+        in the order of a few hundred nanoseconds.
+      </p>
+      <ul>
+        <li>Zero-copy data sharing where possible</li>
+        <li>Rayon for painless parallelism inside add-ons</li>
+        <li>Tokio integration for async operations</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Resources:</p>
+      <ul>
+        <li>
+          <a href="https://napi.rs/docs/introduction/getting-started"
+            >napi-rs Documentation</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/napi-rs/napi-rs">GitHub Repository</a>
+        </li>
+        <li><a href="https://crates.io/crates/napi">napi on crates.io</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

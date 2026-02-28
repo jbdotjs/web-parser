@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A technology blog covering Rust, WebAssembly, and systems programming."
+    />
+    <meta name="author" content="Alice Doe" />
+    <meta property="og:title" content="Adventures in Systems Programming" />
+    <meta property="og:type" content="website" />
+    <title>Adventures in Systems Programming</title>
+    <style>
+      body {
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" rel="home">Home</a>
+        <a href="/about">About</a>
+        <a href="/archive">Archive</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <h1 id="intro">Why Rust Makes Systems Programming Fun Again</h1>
+        <p>
+          Rust combines the performance of C with the ergonomics of modern
+          languages, giving developers memory safety without a garbage
+          collector.
+        </p>
+
+        <h2 id="ownership">Ownership and Borrowing</h2>
+        <p>
+          The ownership system ensures that each value has exactly one owner.
+          References are validated at compile time by the borrow checker.
+        </p>
+
+        <h2 id="tooling">Great Tooling</h2>
+        <p>
+          Cargo, the build system and package manager, makes dependency
+          management straightforward.
+          <a href="https://crates.io">crates.io</a> hosts over 100,000 packages.
+        </p>
+
+        <h3 id="build">Building Fast Binaries</h3>
+        <p>
+          With LTO and <code>opt-level = 3</code>, Rust binaries can match or
+          exceed C++ performance in many benchmarks.
+        </p>
+
+        <figure>
+          <img
+            src="/images/rust-logo.png"
+            alt="Rust programming language logo"
+            width="200"
+            height="200"
+          />
+          <figcaption>The Rust mascot, Ferris the crab.</figcaption>
+        </figure>
+
+        <h2 id="wasm">WebAssembly Integration</h2>
+        <p>
+          Rust is the premier language for targeting
+          <a href="https://webassembly.org" title="WebAssembly official site"
+            >WebAssembly</a
+          >, enabling near-native performance in the browser.
+        </p>
+
+        <ul>
+          <li>
+            <a href="https://github.com/rustwasm/wasm-pack">wasm-pack</a> –
+            build WebAssembly packages
+          </li>
+          <li>
+            <a href="https://github.com/rustwasm/wasm-bindgen">wasm-bindgen</a>
+            – JS/Rust interop
+          </li>
+        </ul>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Alice Doe. All rights reserved.</p>
+      <a href="/feed.xml" rel="alternate" title="RSS Feed">RSS</a>
+    </footer>
+  </body>
+</html>

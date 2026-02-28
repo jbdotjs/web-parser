@@ -1,0 +1,34 @@
+[package]
+name = "web-parser"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+name = "web_parser"
+
+[dependencies]
+napi = { version = "2", features = ["napi4", "async", "tokio_rt"] }
+napi-derive = "2"
+
+# Fast HTML parser (zero-copy)
+tl = "0.7"
+
+# HTML → Markdown
+htmd = "0.1"
+
+# Parallel processing
+rayon = "1"
+
+# Utilities
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+strip = true

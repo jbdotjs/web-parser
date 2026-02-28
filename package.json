@@ -1,0 +1,29 @@
+{
+  "name": "web-parser",
+  "version": "0.1.0",
+  "description": "Fast HTML parsing add-on for Node.js powered by Rust (napi-rs + tl)",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "cargo build --release && node scripts/copy-binding.mjs",
+    "build:debug": "cargo build && node scripts/copy-binding.mjs --debug",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["html", "parser", "napi", "rust", "markdown", "dom"],
+  "napi": {
+    "name": "web_parser",
+    "triples": {
+      "additional": [
+        "aarch64-apple-darwin",
+        "x86_64-apple-darwin"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^2"
+  }
+}
