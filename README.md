@@ -20,6 +20,39 @@ Powered by the zero-copy [`tl`](https://crates.io/crates/tl) HTML parser and [`h
 
 ---
 
+## Benchmarks
+
+Measured on **macOS / Intel i7-9750H (12 logical CPUs)** with **Node.js v22.15.0**.  
+Single-document tests use a real-world 74.5 KB HTML page; batch tests process 200 copies (~4.2 MB total).
+
+Each result is the median of multiple timed iterations after a warm-up pass.
+
+### Parsing & querying
+
+| Scenario              |                  web-parser |              htmlparser2 |         node-html-parser |
+| --------------------- | --------------------------: | -----------------------: | -----------------------: |
+| Parse single doc      | **7,800 ops/s** (133 µs) 🏆 | 634 ops/s — 12.3× slower | 424 ops/s — 18.4× slower |
+| querySelector         | **2,200 ops/s** (441 µs) 🏆 |  651 ops/s — 3.3× slower |  425 ops/s — 5.1× slower |
+| querySelectorAll      | **1,300 ops/s** (745 µs) 🏆 |  540 ops/s — 2.4× slower |  314 ops/s — 4.1× slower |
+| Extract links         | **2,000 ops/s** (490 µs) 🏆 |  558 ops/s — 3.5× slower |  302 ops/s — 6.5× slower |
+| Batch parse 200 docs  |   **14 ops/s** (68.8 ms) 🏆 |    9 ops/s — 1.6× slower |    5 ops/s — 3.0× slower |
+| Batch parse files 200 |   **110 ops/s** (9.0 ms) 🏆 |   56 ops/s — 1.9× slower |   26 ops/s — 4.3× slower |
+
+### HTML → Markdown conversion
+
+| Scenario       |                web-parser |               turndown |
+| -------------- | ------------------------: | ---------------------: |
+| Single doc     | **224 ops/s** (4.3 ms) 🏆 | 65 ops/s — 3.5× slower |
+| Batch 200 docs | **13 ops/s** (74.6 ms) 🏆 | 1 ops/s — 12.1× slower |
+
+Run the benchmarks yourself:
+
+```bash
+npm run benchmark
+```
+
+---
+
 ## Requirements
 
 - **Node.js** ≥ 18

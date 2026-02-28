@@ -11,9 +11,17 @@
   "scripts": {
     "build": "cargo build --release && node scripts/copy-binding.mjs",
     "build:debug": "cargo build && node scripts/copy-binding.mjs --debug",
+    "benchmark": "node --expose-gc benchmark.mjs",
     "prepublishOnly": "npm run build"
   },
-  "keywords": ["html", "parser", "napi", "rust", "markdown", "dom"],
+  "keywords": [
+    "html",
+    "parser",
+    "napi",
+    "rust",
+    "markdown",
+    "dom"
+  ],
   "napi": {
     "name": "web_parser",
     "triples": {
@@ -24,6 +32,9 @@
     }
   },
   "devDependencies": {
-    "@napi-rs/cli": "^2"
+    "@napi-rs/cli": "^2",
+    "htmlparser2": "^10.1.0",
+    "node-html-parser": "^7.0.2",
+    "turndown": "^7.2.2"
   }
 }
